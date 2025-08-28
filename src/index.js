@@ -1,17 +1,19 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import './index.css'; // Global styles
+import App from './App'; // Your main App component
+import { AuthProvider } from './pages/contexts/AuthContext'; // The authentication context provider
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+// Get the root DOM element where the React app will be mounted
+const rootElement = document.getElementById('root');
+const root = ReactDOM.createRoot(rootElement);
+
+// Render the entire application
 root.render(
   <React.StrictMode>
-    <App />
+    {/* AuthProvider wraps the entire app to make auth context available everywhere */}
+    <AuthProvider>
+      <App />
+    </AuthProvider>
   </React.StrictMode>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
